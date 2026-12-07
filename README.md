@@ -2,6 +2,12 @@
 
 Singapore EV data pipeline using Dagster for orchestration and dbt for transformation.
 
+> **Status: decommissioned (December 2026).** The pipeline is no longer running. The Hetzner
+> deployment, GitHub Actions workflows, and GCP ingestion and staging infrastructure have been
+> torn down. The final `prod_marts` and `prod_seed` BigQuery datasets are kept read-only, so the
+> Looker Studio dashboard remains as a frozen snapshot of the last build. The code, dbt models,
+> and docs in this repository are unchanged and still describe how the system worked.
+
 ## The Problem
 
 > **Where and when is Singapore's EV charging supply mismatched to demand — and is
@@ -19,6 +25,36 @@ electrifying; it is context, not observed planning-area EV ownership.
 
 The aim is to move from *descriptive* ("here is current charger utilisation") to a *supply–demand
 mismatch* read — identifying under-served areas and the times infrastructure is most strained.
+
+## Dashboard (frozen snapshot)
+
+Looker Studio over the `prod_marts` BigQuery models, as of the last production build (August 2026).
+
+**Current EV charging availability:** every charging location, sized by connectors and coloured by availability.
+
+![Current EV charging availability](assets/ev-availability-current.png)
+
+**EV charging availability over time:** daily trend, availability by planning area, and an hour-of-day by day-of-week heatmap.
+
+![EV charging availability over time](assets/ev-availability-over-time.png)
+
+**Where is residential charging supply falling behind?** A modelled comparison of residential population density with effective available connector density, by planning area. It does not estimate local EV ownership.
+
+![Supply-demand mismatch by planning area](assets/supply-demand-mismatch.png)
+
+**Current traffic conditions:** congestion rate by planning area from LTA traffic speed bands.
+
+![Current traffic conditions](assets/traffic-current.png)
+
+**Traffic congestion over time:** daily congestion trend and the most congested planning areas.
+
+![Traffic congestion over time](assets/traffic-over-time.png)
+
+**Carpark availability over time:** reported available car lots by day and planning area.
+
+![Carpark availability over time](assets/carpark-over-time.png)
+
+The full report is also available as a [PDF](assets/ev-dashboard-snapshot-2026-12.pdf).
 
 ## Prerequisites
 
@@ -299,7 +335,7 @@ never lose data on this append-only feed. The tracked
 - [ ] Configure required approval on the GitHub `production` environment (repository is now public)
 - [ ] Replace the Hetzner runtime's long-lived GCP service-account key with an external workload
   identity mechanism
-- [ ] Add dashboard screenshots and an optional view-only link from the tracked `assets/` directory
+- [x] Add dashboard screenshots from the tracked `assets/` directory
 
 ## License and data attribution
 
