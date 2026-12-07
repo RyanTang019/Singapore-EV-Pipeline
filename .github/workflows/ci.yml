@@ -51,7 +51,9 @@ jobs:
   warehouse:
     name: Warehouse-backed dbt tests
     needs: static
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Skipped unless GCP_WIF_PROVIDER is set: the GCP workload identity pool and
+    # CI service account were decommissioned in December 2026.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.GCP_WIF_PROVIDER != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
