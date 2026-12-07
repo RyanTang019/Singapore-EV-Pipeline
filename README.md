@@ -38,6 +38,10 @@ Looker Studio over the `prod_marts` BigQuery models, as of the last production b
 
 ![EV charging availability over time](assets/ev-availability-over-time.png)
 
+**Where is residential charging supply falling behind?** A modelled comparison of residential population density with effective available connector density, by planning area. It does not estimate local EV ownership.
+
+![Supply-demand mismatch by planning area](assets/supply-demand-mismatch.png)
+
 **Current traffic conditions:** congestion rate by planning area from LTA traffic speed bands.
 
 ![Current traffic conditions](assets/traffic-current.png)
@@ -45,6 +49,12 @@ Looker Studio over the `prod_marts` BigQuery models, as of the last production b
 **Traffic congestion over time:** daily congestion trend and the most congested planning areas.
 
 ![Traffic congestion over time](assets/traffic-over-time.png)
+
+**Carpark availability over time:** reported available car lots by day and planning area.
+
+![Carpark availability over time](assets/carpark-over-time.png)
+
+The full report is also available as a [PDF](assets/ev-dashboard-snapshot-2026-12.pdf).
 
 ## Prerequisites
 
