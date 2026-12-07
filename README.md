@@ -26,6 +26,26 @@ electrifying; it is context, not observed planning-area EV ownership.
 The aim is to move from *descriptive* ("here is current charger utilisation") to a *supply–demand
 mismatch* read — identifying under-served areas and the times infrastructure is most strained.
 
+## Dashboard (frozen snapshot)
+
+Looker Studio over the `prod_marts` BigQuery models, as of the last production build (August 2026).
+
+**Current EV charging availability:** every charging location, sized by connectors and coloured by availability.
+
+![Current EV charging availability](assets/ev-availability-current.png)
+
+**EV charging availability over time:** daily trend, availability by planning area, and an hour-of-day by day-of-week heatmap.
+
+![EV charging availability over time](assets/ev-availability-over-time.png)
+
+**Current traffic conditions:** congestion rate by planning area from LTA traffic speed bands.
+
+![Current traffic conditions](assets/traffic-current.png)
+
+**Traffic congestion over time:** daily congestion trend and the most congested planning areas.
+
+![Traffic congestion over time](assets/traffic-over-time.png)
+
 ## Prerequisites
 
 - [`uv`](https://docs.astral.sh/uv/) — Python package manager (`brew install uv`). Manages the Python 3.10+ toolchain for you.
@@ -303,7 +323,7 @@ never lose data on this append-only feed. The tracked
   made public
 - [ ] Replace the Hetzner runtime's long-lived GCP service-account key with an external workload
   identity mechanism
-- [ ] Add dashboard screenshots and an optional view-only link from the tracked `assets/` directory
+- [x] Add dashboard screenshots from the tracked `assets/` directory
 
 ## License and data attribution
 
