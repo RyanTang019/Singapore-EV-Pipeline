@@ -2,6 +2,12 @@
 
 Singapore EV data pipeline using Dagster for orchestration and dbt for transformation.
 
+> **Status: decommissioned (December 2026).** The pipeline is no longer running. The Hetzner
+> deployment, GitHub Actions workflows, and GCP ingestion and staging infrastructure have been
+> torn down. The final `prod_marts` and `prod_seed` BigQuery datasets are kept read-only, so the
+> Looker Studio dashboard remains as a frozen snapshot of the last build. The code, dbt models,
+> and docs in this repository are unchanged and still describe how the system worked.
+
 ## The Problem
 
 > **Where and when is Singapore's EV charging supply mismatched to demand — and is

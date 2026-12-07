@@ -9,6 +9,8 @@ dist/
 
 # Environments
 .env
+.env.*
+!.env.example
 .venv
 
 # Claude Code — track shared skills/rules, ignore personal files
