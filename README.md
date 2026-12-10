@@ -3,10 +3,10 @@
 Singapore EV data pipeline using Dagster for orchestration and dbt for transformation.
 
 > **Status: decommissioned (December 2026).** The pipeline is no longer running. The Hetzner
-> deployment, GitHub Actions workflows, and GCP ingestion and staging infrastructure have been
-> torn down. The final `prod_marts` and `prod_seed` BigQuery datasets are kept read-only, so the
-> Looker Studio dashboard remains as a frozen snapshot of the last build. The code, dbt models,
-> and docs in this repository are unchanged and still describe how the system worked.
+> deployment, GitHub Actions workflows, and the GCP project (including all BigQuery datasets)
+> have been deleted. The [dashboard screenshots and PDF](#dashboard-frozen-snapshot) are the
+> record of the last build. The code, dbt models, and docs in this repository are unchanged and
+> still describe how the system worked.
 
 ## The Problem
 
@@ -65,7 +65,7 @@ The full report is also available as a [PDF](assets/ev-dashboard-snapshot-2026-1
 
 > **Public-repository note:** the hosted GCP and Hetzner environments are not shared with readers.
 > Running a fork end to end requires your own cloud projects, credentials, and LTA DataMall key;
-> the screenshots and eventual view-only dashboard are the zero-setup portfolio demo.
+> the dashboard screenshots and PDF are the zero-setup portfolio demo.
 
 The source repository is public. The maintainer's two GHCR deployment images (`dagster` and
 `user-code`) remain private; local development uses the source setup below.
